@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ضيافة Dyafa — سكن مع عائلات مغربية</title>
+<meta name="description" content="ضيافة Dyafa: تطبيق مغربي كيربط المسافرين والضيوف بعائلات مغربية كتستقبلهم فدارها. حجز مباشر، ثمن متفق عليه بين الضيف والمضيف، ودفع كاش عند الوصول.">
+<meta property="og:title" content="ضيافة Dyafa — سكن مع عائلات مغربية">
+<meta property="og:description" content="تطبيق مغربي كيربط الضيوف بعائلات مغربية مضيفة فجميع مدن المغرب. نزّل التطبيق أو جرّبه في المتصفح.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="icon-512.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --terra:#C75B2A;
+    --terra-dark:#A84A20;
+    --green:#1F4D3A;
+    --cream:#FFF6E8;
+    --gold:#D9A441;
+    --gray:#6B7280;
+    --ink:#2B2118;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Tajawal',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--cream);color:var(--ink);line-height:1.7}
+  img{max-width:100%}
+  a{color:inherit}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+
+  /* Header */
+  header{position:sticky;top:0;background:rgba(255,246,232,.96);backdrop-filter:blur(6px);border-bottom:1px solid #f0e2cc;z-index:10}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;color:var(--green)}
+  .brand img{width:40px;height:40px;border-radius:10px}
+  .btn{display:inline-block;background:var(--terra);color:#fff;font-weight:700;padding:12px 26px;border-radius:999px;text-decoration:none;transition:background .2s,transform .2s;border:none;cursor:pointer;font-size:16px}
+  .btn:hover{background:var(--terra-dark);transform:translateY(-1px)}
+  .btn.outline{background:transparent;color:var(--green);border:2px solid var(--green)}
+  .btn.outline:hover{background:var(--green);color:#fff}
+  .btn.gold{background:var(--gold);color:var(--ink)}
+  .btn.gold:hover{filter:brightness(.95)}
+
+  /* Hero */
+  .hero{text-align:center;padding:64px 0 48px}
+  .hero img.logo{width:120px;height:120px;border-radius:28px;box-shadow:0 8px 30px rgba(199,91,42,.25)}
+  .hero h1{font-size:38px;color:var(--green);margin:18px 0 8px;font-weight:800}
+  .hero p.lead{font-size:19px;color:var(--gray);max-width:640px;margin:0 auto 28px}
+  .cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .note{margin-top:16px;font-size:14px;color:var(--gray)}
+
+  /* Sections */
+  section{padding:52px 0}
+  h2{font-size:30px;color:var(--green);text-align:center;margin-bottom:8px;font-weight:800}
+  .sub{text-align:center;color:var(--gray);max-width:620px;margin:0 auto 36px;font-size:17px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+  .card{background:#fff;border-radius:18px;padding:26px 22px;box-shadow:0 2px 12px rgba(43,33,24,.06);border:1px solid #f4e8d4}
+  .card .ic{font-size:30px;margin-bottom:10px}
+  .card h3{font-size:19px;color:var(--green);margin-bottom:6px}
+  .card p{font-size:15px;color:var(--gray)}
+
+  .split{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+  .panel{border-radius:20px;padding:30px 26px;color:#fff}
+  .panel.green{background:var(--green)}
+  .panel.terra{background:var(--terra)}
+  .panel h3{font-size:22px;margin-bottom:14px}
+  .panel ol{margin-right:20px;display:grid;gap:10px;font-size:16px}
+  .panel .tag{display:inline-block;background:rgba(255,255,255,.18);border-radius:999px;padding:3px 14px;font-size:13px;margin-bottom:12px}
+
+  .band{background:var(--green);color:#fff;text-align:center;border-radius:24px;padding:44px 26px}
+  .band h2{color:#fff}
+  .band p{color:#e8f0ea;max-width:600px;margin:0 auto 24px;font-size:17px}
+  .band .pct{font-size:44px;font-weight:800;color:var(--gold)}
+
+  .cities{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+  .chip{background:#fff;border:1px solid #ecdcc2;border-radius:999px;padding:8px 18px;font-size:15px;color:var(--green);font-weight:500}
+
+  .lang{background:#fff;border-radius:18px;padding:24px;border:1px solid #f4e8d4}
+  .lang h3{color:var(--green);font-size:17px;margin-bottom:6px}
+  .lang p{font-size:15px;color:var(--gray)}
+  .lang.en{direction:ltr;text-align:left}
+  .lang.fr{direction:ltr;text-align:left}
+
+  footer{background:var(--green);color:#d9e6dc;padding:36px 0;margin-top:40px}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+  footer a{color:#fff;text-decoration:none;font-weight:500}
+  footer a:hover{color:var(--gold)}
+  footer .links{display:flex;gap:20px;flex-wrap:wrap}
+  footer small{width:100%;text-align:center;color:#9db8a8;margin-top:8px}
+
+  @media (max-width:600px){
+    .hero h1{font-size:30px}
+    .hero p.lead{font-size:17px}
+    h2{font-size:25px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="brand">
+      <img src="icon-192.png" alt="شعار ضيافة">
+      <span>ضيافة <span style="color:var(--terra)">Dyafa</span></span>
+    </div>
+    <a class="btn" href="https://github.com/dyafamaroc/dyafa/releases/latest/download/Dyafa.apk">⬇ نزّل التطبيق</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="hero">
+    <img class="logo" src="icon-512.png" alt="ضيافة Dyafa">
+    <h1>سكن مع عائلات مغربية، بلا فنادق</h1>
+    <p class="lead">ضيافة تطبيق مغربي كيربط المسافرين والضيوف بعائلات مغربية كتفتح دارها وكتستقبل. اختار المدينة، اختار العائلة، وتفاهمو على الثمن مباشرة بيناتكم.</p>
+    <div class="cta-row">
+      <a class="btn" href="https://github.com/dyafamaroc/dyafa/releases/latest/download/Dyafa.apk">⬇ نزّل تطبيق أندرويد (APK)</a>
+      <a class="btn outline" href="https://dyafamaroc.github.io/dyafa/">🌐 استعملو مباشرة في المتصفح</a>
+    </div>
+    <p class="note">مجاني • بلا إعلانات • بالعربية والفرنسية والإنجليزية<br>ملاحظة: أندرويد غادي يقول "مصدر غير معروف" ملي تثبت الـ APK، هادشي عادي حيت التطبيق مازال ماشي في Google Play.</p>
+  </div>
+
+  <section id="idea">
+    <h2>شنو هي ضيافة؟</h2>
+    <p class="sub">الفكرة بسيطة: بزاف ديال الناس كيلقاو صعوبة يلقاو سكن مناسب وبثمن معقول، وفنفس الوقت كاينين عائلات مغربية عندها بلاصة فارغة وباغية تربح منها وتعرف ناس جداد.</p>
+    <div class="cards">
+      <div class="card"><div class="ic">🏠</div><h3>سكن عائلي أصيل</h3><p>بدل الفندق، عيش التجربة المغربية الحقيقية مع عائلة محلية: الدار، الماكلة، والكرم المغربي الأصيل.</p></div>
+      <div class="card"><div class="ic">🤝</div><h3>ثمن متفق عليه</h3><p>ما كاين لا وسيط لا عمولات مخفية على الضيف. الضيف والمضيف كيتفاهمو على الثمن مباشرة بيناتهم.</p></div>
+      <div class="card"><div class="ic">💵</div><h3>دفع كاش عند الوصول</h3><p>بلا بطاقة بنكية وبلا تعقيدات. الدفع كاش ملي توصل، والمضيف كيخلص عمولة 5% فقط للتطبيق فآخر الشهر.</p></div>
+      <div class="card"><div class="ic">🛡️</div><h3>ثقة ومراجعات</h3><p>العائلات كيسجلو بالهوية والصور ديال الدار، والضيوف كيخلو المراجعات ديالهم باش الكل يكون مرتاح.</p></div>
+    </div>
+  </section>
+
+  <section id="how">
+    <h2>كيفاش كتخدم؟</h2>
+    <p class="sub">سواء نتا ضيف باغي بلاصة تبيت فيها، ولا عائلة باغية تستقبل وتربح.</p>
+    <div class="split">
+      <div class="panel terra">
+        <span class="tag">للضيف 🧳</span>
+        <h3>لقى بلاصتك في 3 خطوات</h3>
+        <ol>
+          <li>سجل حسابك وقلب على المدينة، التواريخ وعدد الضيوف.</li>
+          <li>اختار العائلة اللي عجباتك، شوف الصور والشروط ديالها، وتفاهمو على الثمن في المراسلات المباشرة.</li>
+          <li>حجز، سافر، وخلص كاش ملي توصل. ومن بعد خلي المراجعة ديالك.</li>
+        </ol>
+      </div>
+      <div class="panel green">
+        <span class="tag">للمضيف 🏡</span>
+        <h3>ربح من الدار ديالك</h3>
+        <ol>
+          <li>سجل كمضيف بالهوية ديالك وزيد الدار بالصور والثمن.</li>
+          <li>حدد الشروط ديالك: عائلات، أزواج، بلا كحول، بلا تدخين... نتا اللي كتقرر.</li>
+          <li>استقبل الحجوزات وربح. كتخلص غير عمولة 5% للتطبيق بفاتورة شهرية، وإلا ما كان حتى حجز ما كتخلص والو.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <h2>شنو فيه التطبيق؟</h2>
+    <p class="sub">كلشي باش الرحلة ديالك تكون ساهلة من البحث حتى للوصول.</p>
+    <div class="cards">
+      <div class="card"><div class="ic">🗺️</div><h3>جميع مدن المغرب</h3><p>من طنجة للكويرة: كل مدينة بصفحة تعريفية والأماكن اللي خاصك تزور فيها.</p></div>
+      <div class="card"><div class="ic">💬</div><h3>مراسلات مباشرة</h3><p>هضر مباشرة مع المضيف قبل ما تحجز، وسول على أي تفاصيل.</p></div>
+      <div class="card"><div class="ic">⭐</div><h3>مراجعات وتقييمات</h3><p>اقرا تجارب الضيوف اللي فاتو قبل ما تقرر.</p></div>
+      <div class="card"><div class="ic">❤️</div><h3>مفضلة ومقارنة</h3><p>سجل الديور اللي عجبوك وقارن بيناتهم جنب لجنب.</p></div>
+      <div class="card"><div class="ic">🌍</div><h3>3 لغات</h3><p>العربية، الفرنسية والإنجليزية، باش يخدم مع المغاربة والأجانب.</p></div>
+      <div class="card"><div class="ic">📴</div><h3>كيخدم بلا أنترنت</h3><p>نسخة الويب كتخزن الصفحات في التيليفون ديالك وكتخدم حتى بلا شبكة.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="band">
+      <div class="pct">5% فقط</div>
+      <h2>عمولة بسيطة وواضحة</h2>
+      <p>ما كناخدو والو من الضيف. غير المضيف كيخلص عمولة 5% على الحجوزات ديالو، بفاتورة شهرية فيها رقم مرجعي واضح. ما كان حتى حجز = ما كاين حتى خلاص.</p>
+      <a class="btn gold" href="https://github.com/dyafamaroc/dyafa/releases/latest/download/Dyafa.apk">بدا دابا، نزّل التطبيق</a>
+    </div>
+  </section>
+
+  <section id="cities">
+    <h2>فين تقدر تمشي؟</h2>
+    <p class="sub">ضيافة كتغطي المدن المغربية كاملة، وهادي غير عينة.</p>
+    <div class="cities">
+      <span class="chip">طنجة</span><span class="chip">مراكش</span><span class="chip">فاس</span><span class="chip">الدار البيضاء</span><span class="chip">الرباط</span><span class="chip">أكادير</span><span class="chip">شفشاون</span><span class="chip">الصويرة</span><span class="chip">مكناس</span><span class="chip">تطوان</span><span class="chip">وجدة</span><span class="chip">الداخلة</span><span class="chip">الحسيمة</span><span class="chip">الناظور</span><span class="chip">آسفي</span><span class="chip">العيون</span>
+    </div>
+  </section>
+
+  <section id="about-lang">
+    <h2>In other languages</h2>
+    <p class="sub">Short summaries for non-Arabic speakers.</p>
+    <div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+      <div class="lang en">
+        <h3>🇬🇧 English — What is Dyafa?</h3>
+        <p>Dyafa (ضيافة, "hospitality") is a Moroccan app that connects travelers with Moroccan families who host them at home. Pick a city, choose a family, agree on the price directly, and pay cash on arrival. Hosts pay only a 5% monthly commission on their bookings. Available in Arabic, French and English.</p>
+      </div>
+      <div class="lang fr">
+        <h3>🇫🇷 Français — C'est quoi Dyafa ?</h3>
+        <p>Dyafa (ضيافة, « l'hospitalité ») est une application marocaine qui relie les voyageurs à des familles marocaines qui les accueillent chez elles. Choisissez une ville, une famille, convenez du prix directement et payez en espèces à l'arrivée. Les hôtes paient seulement 5% de commission mensuelle sur leurs réservations. Disponible en arabe, français et anglais.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="brand" style="color:#fff">
+      <img src="icon-192.png" alt="شعار ضيافة">
+      <span>ضيافة Dyafa</span>
+    </div>
+    <div class="links">
+      <a href="https://dyafamaroc.github.io/dyafa/">التطبيق على الويب</a>
+      <a href="https://github.com/dyafamaroc/dyafa/releases/latest/download/Dyafa.apk">تحميل APK</a>
+      <a href="https://www.instagram.com/dyafamaroc">إنستغرام</a>
+      <a href="https://github.com/dyafamaroc/dyafa">GitHub</a>
+    </div>
+    <small>صنع في المغرب 🇲🇦 • Dyafa © 2026</small>
+  </div>
+</footer>
+
+</body>
+</html>
